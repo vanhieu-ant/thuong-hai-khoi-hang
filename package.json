@@ -1,0 +1,1 @@
+{"name":"thuong-hai-khoi-hang","version":"1.0.0","description":"Trò chơi ôn tập Tiếng Trung Thương mại - 商海起航","main":"server.js","scripts":{"start":"node server.js","test":"PORT=3111 node server.js & sleep 1 && node test.js"},"engines":{"node":">=18"}}

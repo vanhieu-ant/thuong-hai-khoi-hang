@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>商海起航 · Thương Hải Khởi Hàng</title>
+<style>
+:root{--red:#b3122b;--red2:#7d0b1d;--gold:#f6c85f;--gold2:#e0a526;--ink:#1a0d10;--card:#2a1218;--card2:#3a1a22;--ok:#2fbf71;--bad:#e5484d;--txt:#fff6e8;--mut:#d9b9a6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(1200px 600px at 50% -10%,#8a1228 0,#3a0b16 55%,#1a0509 100%) fixed;color:var(--txt);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+#app{max-width:760px;margin:0 auto;padding:14px 14px 40px;min-height:100vh}
+body.host #app{max-width:1180px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.brand{font-weight:800;color:var(--gold);letter-spacing:.5px}
+.chip{background:var(--card);border:1px solid #5b2733;border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #5b2733;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+h1{font-size:30px;margin:6px 0;color:var(--gold)} h2{margin:4px 0 8px;font-size:22px} .zh{font-size:44px;font-weight:900;color:var(--gold);letter-spacing:6px}
+.mut{color:var(--mut)} .center{text-align:center}
+input,textarea{width:100%;font:inherit;font-size:18px;padding:13px 14px;border-radius:12px;border:2px solid #6b3040;background:#1d0b10;color:var(--txt);outline:none;margin:6px 0}
+input:focus,textarea:focus{border-color:var(--gold)}
+.btn{display:inline-block;border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:18px;color:#3a1500;background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 4px 0 #9a6a10}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9a6a10} .btn.full{width:100%} .btn.ghost{background:#3a1a22;color:var(--txt);box-shadow:0 4px 0 #1d0b10;border:1px solid #6b3040}
+.btn:disabled{opacity:.45;box-shadow:none}
+.err{color:#ff9a9d;min-height:20px;margin:6px 0}
+.timer{height:12px;background:#1d0b10;border-radius:99px;overflow:hidden;border:1px solid #5b2733}
+.timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--gold),var(--bad));background-size:300% 100%;transition:width .12s linear}
+.tnum{font-size:34px;font-weight:900;text-align:center;color:var(--gold)}
+.q{font-size:20px;line-height:1.5;white-space:pre-line;user-select:none;-webkit-user-select:none}
+body.host .q{font-size:30px}
+.opts{display:grid;gap:10px;margin-top:14px} body.host .opts{grid-template-columns:1fr 1fr}
+.opt{text-align:left;border:2px solid #6b3040;background:#2c121a;color:var(--txt);border-radius:14px;padding:14px;font-size:18px;display:flex;gap:10px;align-items:flex-start;user-select:none;-webkit-user-select:none;width:100%}
+body.host .opt{font-size:24px;cursor:default}
+.opt b{flex:0 0 32px;height:32px;border-radius:9px;background:var(--gold);color:#3a1500;display:grid;place-items:center}
+.opt:active:not([disabled]){border-color:var(--gold)} .opt.sel{border-color:var(--gold);background:#4a2a1a}
+.opt.ok{border-color:var(--ok);background:#12392a} .opt.no{border-color:var(--bad);background:#3d1518} .opt.dim{opacity:.45}
+.opt .num{flex:0 0 32px;height:32px;border-radius:50%;border:2px dashed #8a5060;display:grid;place-items:center;color:var(--mut)} .opt.sel .num{background:var(--gold);color:#3a1500;border:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pl{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:#24101a;margin:5px 0}
+.pl .rk{width:28px;text-align:center;font-weight:900;color:var(--gold)} .pl .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .pl small{color:var(--mut)} .pl .sc{font-weight:900;color:var(--gold)}
+.pl.me{outline:2px solid var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#2c121a;border:1px solid #6b3040;border-radius:999px;padding:6px 12px;font-size:16px}
+.pill.done{border-color:var(--ok);background:#12392a} .pill button{background:none;border:0;color:var(--mut);margin-left:4px;cursor:pointer}
+.big{font-size:20px;font-weight:800}
+.pin{font-size:92px;font-weight:900;letter-spacing:14px;color:var(--gold);text-align:center;line-height:1}
+.delta{font-size:54px;font-weight:900;text-align:center}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+.bars{display:grid;gap:8px;margin-top:10px}.bar{display:flex;align-items:center;gap:8px}.bar i{display:block;height:26px;background:var(--gold2);border-radius:6px;min-width:3px}.bar.ok i{background:var(--ok)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:18px 0}
+.pod div{width:30%;text-align:center;border-radius:14px 14px 0 0;padding:10px 6px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a1500;font-weight:800}
+.pod .e{font-size:36px}.pod .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cardbtn{width:100%;border-radius:18px;border:3px dashed var(--gold);background:#3a1a22;color:var(--gold);font-size:26px;font-weight:900;padding:26px 10px}
+.cardbtn.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a1500;border-style:solid}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px} @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.fall{position:fixed;top:-40px;font-size:28px;animation:fall linear forwards;pointer-events:none;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.net{position:fixed;left:0;right:0;top:0;background:#b3122b;color:#fff;text-align:center;padding:6px;font-size:14px;z-index:9;display:none}
+.pop{animation:pop .4s ease} @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.warn{color:#ffd37a;font-size:13px}
+</style>
+</head>
+<body>
+<div class="net" id="net">Mất kết nối — đang thử kết nối lại…</div>
+<div id="app"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isHost = location.pathname === '/host';
+document.body.classList.toggle('host', isHost);
+let S = null, es = null, sess = null, offset = 0, viewKey = '', submitted = false, tick = null;
+const KEY = isHost ? 'thkh_host' : 'thkh_player';
+try { sess = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+const app = $('#app');
+const api = (p, b) => fetch('/api/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json().then(j => ({ ok: r.ok, ...j })));
+const hostCmd = (action, extra) => api('host', { pin: sess.pin, key: sess.key, action, ...(extra || {}) });
+const remaining = () => S && S.deadline ? Math.max(0, S.deadline - (Date.now() + offset)) : 0;
+
+/* ---------- kết nối ---------- */
+function connect() {
+  if (es) es.close();
+  const url = isHost ? `/api/stream?pin=${sess.pin}&role=host&key=${sess.key}` : `/api/stream?pin=${sess.pin}&role=player&token=${sess.token}`;
+  es = new EventSource(url);
+  es.addEventListener('state', e => { $('#net').style.display = 'none'; S = JSON.parse(e.data); offset = S.now - Date.now(); render(); });
+  es.onerror = () => {
+    $('#net').style.display = 'block';
+    if (es.readyState === 2) { fetch(url).then(r => { if (r.status === 403 || r.status === 404) { sessionStorage.removeItem(KEY); sess = null; S = null; viewKey = ''; es.close(); $('#net').style.display = 'none'; home(); } }).catch(() => {}); }
+  };
+}
+
+/* ---------- màn hình đầu ---------- */
+function brandHead() { return `<div class="center" style="margin:18px 0 6px"><div class="zh">商海起航</div><h1>Thương Hải Khởi Hàng</h1><div class="mut">Khởi nghiệp · Đón tiếp đối tác · Đàm phán & Ký hợp đồng</div></div>`; }
+function home() {
+  viewKey = 'home';
+  if (isHost) {
+    app.innerHTML = brandHead() + `<div class="card"><h2>🎤 Quản trò</h2><div class="mut">Tạo phòng, chiếu màn hình lên máy chiếu và để sinh viên vào bằng điện thoại.</div>
+      <div id="pwbox"></div><button class="btn full" id="mk" style="margin-top:10px">Tạo phòng mới</button><div class="err" id="e"></div></div>`;
+    fetch('/api/info').then(r => r.json()).then(i => { window.INFO = i; if (i.needPassword) $('#pwbox').innerHTML = '<input id="pw" type="password" placeholder="Mật khẩu quản trò">'; });
+    $('#mk').onclick = async () => {
+      const r = await api('create', { password: $('#pw') ? $('#pw').value : '' });
+      if (!r.ok) return $('#e').textContent = r.error || 'Lỗi';
+      sess = { pin: r.pin, key: r.key }; sessionStorage.setItem(KEY, JSON.stringify(sess)); connect();
+    };
+  } else {
+    const q = new URLSearchParams(location.search).get('pin') || '';
+    app.innerHTML = brandHead() + `<div class="card"><h2>Tham gia phòng chơi</h2>
+      <input id="pin" inputmode="numeric" maxlength="6" placeholder="Mã PIN 6 số" value="${esc(q)}">
+      <input id="nm" maxlength="20" placeholder="Tên của bạn" autocomplete="off">
+      <input id="co" maxlength="24" placeholder="Tên công ty / đội (tiếng Việt hoặc 中文)" autocomplete="off">
+      <button class="btn full" id="go" style="margin-top:8px">Vào chơi 🚀</button><div class="err" id="e"></div>
+      <div class="mut" style="font-size:14px">Các bạn cùng tên công ty sẽ được tính chung điểm đồng đội (điểm trung bình).</div></div>`;
+    $('#go').onclick = async () => {
+      const pin = $('#pin').value.trim();
+      const r = await api('join', { pin, name: $('#nm').value, company: $('#co').value });
+      if (!r.ok) return $('#e').textContent = r.error || 'Lỗi';
+      sess = { pin, token: r.token }; sessionStorage.setItem(KEY, JSON.stringify(sess)); connect();
+    };
+  }
+}
+
+/* ---------- vẽ theo trạng thái ---------- */
+function render() {
+  const key = [S.phase, S.round ? S.round.i : '', S.qNo || ''].join('|');
+  if (key !== viewKey) { viewKey = key; submitted = !!(S.me && S.me.answered); clearInterval(tick); full(); tick = setInterval(onTick, 100); }
+  else partial();
+}
+const head = () => `<div class="top"><span class="brand">商海起航</span>${isHost ? `<span class="chip">PIN <b>${esc(S.pin)}</b></span>` : `<span class="chip">${esc(S.me.emoji)} ${esc(S.me.name)}</span>`}
+  <span class="chip" id="hs">${isHost ? '👥 ' + S.n : '万元 <b>' + S.me.score + '</b> · #' + S.me.rank}</span></div>`;
+function full() {
+  const p = S.phase;
+  let h = head();
+  if (isHost) h += hostBody(p); else h += playerBody(p);
+  app.innerHTML = h; bind(); partial(); onTick();
+  if (p === 'final') confetti();
+}
+function roundTitle() { const r = S.round; return `<div class="mut">${esc(r.lesson)}</div><h2>${esc(r.name)}</h2>`; }
+function boardHtml(b, meName) {
+  return b.top.map(x => `<div class="pl ${x.name === meName ? 'me' : ''}"><span class="rk">${x.rank}</span><span>${esc(x.emoji)}</span><span class="nm">${esc(x.name)} <small>· ${esc(x.company)}${x.licence ? ' · 📜' : ''}</small></span><span class="sc">${x.score}</span></div>`).join('')
+    + (b.companies.length ? `<div class="mut" style="margin-top:10px">🏢 Công ty (điểm trung bình)</div>` + b.companies.map((c, i) => `<div class="pl"><span class="rk">${i + 1}</span><span class="nm">${esc(c.name)} <small>· ${c.n} người</small></span><span class="sc">${c.avg}</span></div>`).join('') : '');
+}
+
+/* ----- quản trò ----- */
+function hostBody(p) {
+  if (p === 'lobby') {
+    const urls = (window.INFO ? window.INFO.ips.map(i => `http://${i}:${window.INFO.port}`) : []);
+    return `<div class="card center"><div class="mut">Sinh viên mở trình duyệt trên điện thoại và vào</div>
+      <div class="big" style="color:var(--gold)">${esc(location.origin)}</div>${urls.map(u => `<div class="mut">hoặc ${esc(u)}</div>`).join('')}
+      <div class="mut" style="margin-top:8px">rồi nhập mã PIN</div><div class="pin">${esc(S.pin)}</div></div>
+      <div class="card"><div class="row" style="justify-content:space-between"><h2 id="cnt"></h2><button class="btn" id="start">Bắt đầu trò chơi ▶</button></div><div class="chips" id="plist"></div>
+      <div class="mut" style="margin-top:10px;font-size:14px">24 câu · 3 chặng · đáp án chỉ nằm trên máy chủ, mỗi người thấy thứ tự lựa chọn khác nhau.</div></div>`;
+  }
+  if (p === 'intro') return `<div class="card center pop">${roundTitle()}<div class="zh" style="font-size:60px">${esc(S.round.zh)}</div><p class="big">${esc(S.round.blurb)}</p><p class="mut">${S.round.qs} câu hỏi</p><button class="btn" id="nx">Bắt đầu chặng ▶</button></div>`;
+  if (p === 'bet') return `<div class="card center pop"><div class="zh" style="font-size:56px">★ 双倍卡</div><h2>Câu ${S.qNo}/${S.round.qs} — Đặt cược!</h2><p class="big">Dùng thẻ ngay bây giờ: đúng ×2, sai −10 万元</p><div class="tnum" id="tn"></div><div class="timer"><i id="tb"></i></div><p class="mut" id="betn"></p><button class="btn ghost" id="nx">Bỏ qua ▶</button></div>`;
+  if (p === 'question') return `<div class="row" style="justify-content:space-between"><span class="chip">${esc(S.round.zh)} · câu ${S.qNo}/${S.round.qs}</span><span class="chip" id="ans"></span></div>
+    <div class="timer"><i id="tb"></i></div><div class="tnum" id="tn"></div>
+    <div class="card"><div class="q" id="qt">${esc(S.q)}</div>${hostOpts()}</div>
+    <div class="row"><button class="btn ghost" id="nx">Kết thúc sớm ⏭</button></div><div class="chips" id="plist" style="margin-top:10px"></div>`;
+  if (p === 'reveal') {
+    const fast = S.fastest ? (S.players.find(x => x.id === S.fastest) || {}) : null;
+    return `<div class="grid2"><div><div class="card pop"><div class="mut">Đáp án đúng</div><div class="q" style="color:var(--ok);font-weight:800;user-select:text">${esc(S.correct)}</div><p class="mut">${esc(S.explain)}</p>
+      ${fast && fast.name ? `<p>⚡ Nhanh nhất: <b>${esc(fast.emoji)} ${esc(fast.name)}</b></p>` : ''}</div>
+      <div class="card"><div class="mut">Thống kê câu trả lời</div>${distHtml(true)}</div>
+      <button class="btn" id="nx">Tiếp tục ▶</button></div>
+      <div class="card"><h2>🏆 Bảng xếp hạng</h2>${boardHtml({ top: S.board.top.slice(0, 8), companies: [] })}</div></div>`;
+  }
+  if (p === 'roundend') return `<div class="card center pop">${roundTitle()}<div class="big">Kết thúc chặng!</div>${S.round.i === 0 ? `<p>📜 <b>营业执照</b> (+10 万元) cho ${S.bonusNames.length} người${S.bonusNames.length ? ': ' + esc(S.bonusNames.slice(0, 12).join(', ')) + (S.bonusNames.length > 12 ? '…' : '') : ''}</p>` : ''}</div>
+    <div class="card"><h2>🏆 Bảng xếp hạng</h2>${boardHtml(S.board)}</div><button class="btn" id="nx">${S.round.i < S.rounds - 1 ? 'Sang chặng tiếp theo ▶' : 'Xem kết quả chung cuộc 🏁'}</button>`;
+  if (p === 'final') {
+    const t = S.board.top;
+    const pod = [1, 0, 2].filter(i => t[i]).map(i => `<div style="height:${i === 0 ? 190 : i === 1 ? 150 : 120}px"><div style="background:none;padding:0;width:auto" class="e">${['🥇', '🥈', '🥉'][i]}</div><div style="background:none;padding:0;width:auto;font-size:30px">${esc(t[i].emoji)}</div><div style="background:none;padding:0;width:auto" class="n">${esc(t[i].name)}</div><div style="background:none;padding:0;width:auto">${t[i].score} 万元</div></div>`).join('');
+    return `<div class="card center pop"><div class="zh" style="font-size:52px">明星企业</div><h2>Doanh nghiệp Ngôi sao</h2><div class="pod">${pod}</div>
+      <p class="mut">Hòa điểm: ưu tiên nhiều câu đúng hơn, rồi trả lời nhanh hơn. Nếu vẫn hòa, hãy đặt câu phụ ứng biến trực tiếp.</p></div>
+      <div class="card"><h2>Bảng xếp hạng chung cuộc</h2>${boardHtml(S.board)}</div>
+      <div class="row"><a class="btn" href="/api/export?pin=${esc(S.pin)}&key=${esc(sess.key)}">⬇ Tải kết quả (CSV)</a><button class="btn ghost" id="rs">Chơi lại với cùng người chơi</button></div>`;
+  }
+  return '';
+}
+function hostOpts() {
+  if (S.qType === 'mc') return `<div class="opts">${S.options.map(o => `<div class="opt"><b>•</b><span>${esc(o)}</span></div>`).join('')}</div>`;
+  if (S.qType === 'order') return `<div class="opts">${S.items.map(o => `<div class="opt"><b>•</b><span>${esc(o)}</span></div>`).join('')}</div><div class="mut">Mỗi người thấy thứ tự các bước khác nhau.</div>`;
+  return '';
+}
+function distHtml(host) {
+  const d = S.dist;
+  if (Array.isArray(d)) { const mx = Math.max(1, ...d); return `<div class="bars">${d.map((n, i) => `<div class="bar ${i === S.correctIdx ? 'ok' : ''}"><span style="width:24px">${host ? '•' : 'ABCD'[i]}</span><i style="width:${n / mx * 70}%"></i><b>${n}</b></div>`).join('')}</div>`; }
+  return `<div class="bars"><div class="bar ok"><span>✔ Đúng</span><i style="width:${Math.max(1, d.ok / Math.max(1, d.ok + d.no) * 70)}%"></i><b>${d.ok}</b></div><div class="bar"><span>✘ Sai</span><i style="width:${Math.max(1, d.no / Math.max(1, d.ok + d.no) * 70)}%;background:var(--bad)"></i><b>${d.no}</b></div></div>`;
+}
+
+/* ----- người chơi ----- */
+function playerBody(p) {
+  if (p === 'lobby') return `<div class="card center pop"><div style="font-size:64px">${esc(S.me.emoji)}</div><h2>${esc(S.me.name)}</h2><div class="mut">Công ty: <b>${esc(S.me.company)}</b></div><p class="big" id="lc"></p><p class="mut">Đã vào phòng! Chờ quản trò bắt đầu…</p></div>`;
+  if (p === 'intro') return `<div class="card center pop">${roundTitle()}<div class="zh" style="font-size:48px">${esc(S.round.zh)}</div><p>${esc(S.round.blurb)}</p><p class="mut">Chờ quản trò…</p></div>`;
+  if (p === 'bet') {
+    return `<div class="card center pop"><h2>Câu ${S.qNo}/${S.round.qs}</h2><div class="timer"><i id="tb"></i></div>
+      ${S.me.cardUsed ? '<p class="big">Bạn đã dùng thẻ ★双倍卡 rồi.</p>' : `<p class="mut">Đúng ×2 · Sai −10 万元 · chỉ dùng 1 lần</p><button class="cardbtn" id="card">★ 双倍卡</button><p id="cs" class="big"></p>`}
+      <p class="mut">Câu hỏi sẽ hiện sau vài giây…</p></div>`;
+  }
+  if (p === 'question') return `<div class="row" style="justify-content:space-between"><span class="chip">${esc(S.round.zh)} · câu ${S.qNo}/${S.round.qs}</span>${S.me.cardNow ? '<span class="chip" style="color:var(--gold)">★ 双倍卡 đang bật</span>' : ''}</div>
+    <div class="timer"><i id="tb"></i></div><div class="tnum" id="tn"></div>
+    <div class="card"><div class="q" id="qt">${esc(S.q)}</div><div id="inp">${playerInput()}</div></div><div class="warn" id="wn"></div>`;
+  if (p === 'reveal') {
+    const r = S.me.res || {}, d = r.delta || 0;
+    return `<div class="card center pop"><div style="font-size:60px">${r.ok ? '✅' : (r.answered ? '❌' : '⏰')}</div>
+      <h2>${r.ok ? 'Chính xác!' : (r.answered ? 'Chưa đúng' : 'Hết giờ')}</h2><div class="delta ${d > 0 ? 'pos' : d < 0 ? 'neg' : ''}">${d > 0 ? '+' : ''}${d} 万元</div>
+      ${(r.bonus || []).map(b => `<div class="pill" style="display:inline-block;margin:3px">${esc(b)}</div>`).join('')}
+      <p class="mut">Tổng: <b>${S.me.score}</b> 万元 · Hạng <b>#${S.me.rank}</b>/${S.n}${S.me.streak >= 2 ? ' · 🔥' + S.me.streak : ''}</p></div>
+      <div class="card"><div class="mut">Đáp án đúng</div><div class="q" style="color:var(--ok);font-weight:700">${esc(S.correct)}</div><p class="mut">${esc(S.explain)}</p>
+      ${Array.isArray(S.dist) ? distHtml(false) : ''}</div>`;
+  }
+  if (p === 'roundend') return `<div class="card center pop">${roundTitle()}<div class="big">Kết thúc chặng!</div>${S.round.i === 0 ? (S.me.licence ? '<p class="big pos">📜 Bạn nhận 营业执照 +10 万元!</p>' : '<p class="mut">Cần đúng ≥ 5 câu để nhận 营业执照.</p>') : ''}
+    <p>Bạn: <b>${S.me.score}</b> 万元 · Hạng <b>#${S.me.rank}</b>/${S.n}</p></div><div class="card"><h2>🏆 Top 10</h2>${boardHtml(S.board, S.me.name)}</div>`;
+  if (p === 'final') return `<div class="card center pop"><div style="font-size:60px">${S.me.rank <= 3 ? ['🥇', '🥈', '🥉'][S.me.rank - 1] : '🏁'}</div><h2>Hạng #${S.me.rank}/${S.n}</h2><div class="delta" style="color:var(--gold)">${S.me.score} 万元</div><p class="mut">Đúng ${S.me.correct}/24 câu</p></div>
+    <div class="card"><h2>🏆 Bảng xếp hạng</h2>${boardHtml(S.board, S.me.name)}</div>`;
+  return '';
+}
+function playerInput() {
+  if (S.me.answered) return `<p class="big center">✔ Đã gửi đáp án — chờ các bạn…</p>`;
+  const t = S.qType;
+  if (t === 'mc') return `<div class="opts">${S.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
+  if (t === 'order') return `<div class="mut" style="margin:8px 0">Chạm lần lượt theo thứ tự các bước (chạm lại để bỏ chọn):</div><div class="opts" id="ol">${S.items.map((o, i) => `<button class="opt" data-i="${i}"><span class="num"></span><span>${esc(o)}</span></button>`).join('')}</div><button class="btn full" id="sub" style="margin-top:12px" disabled>Gửi thứ tự</button>`;
+  if (t === 'fill') return `<div style="margin-top:8px">${Array.from({ length: S.blanks }, (_, i) => `<input class="fi" placeholder="${S.blanks > 1 ? ['①', '②', '③'][i] + ' ' : ''}Điền từ tiếng Trung" autocomplete="off" autocapitalize="off">`).join('')}</div><button class="btn full" id="sub">Gửi đáp án</button>`;
+  return `<textarea id="ta" rows="3" placeholder="Nhập câu tiếng Trung…" autocomplete="off"></textarea><button class="btn full" id="sub">Gửi đáp án</button>`;
+}
+
+/* ---------- gắn sự kiện ---------- */
+function bind() {
+  const nx = $('#nx'); if (nx) nx.onclick = () => hostCmd('next');
+  const st = $('#start'); if (st) st.onclick = () => { if (S.n < 1) return alert('Chưa có người chơi nào!'); hostCmd('next'); };
+  const rs = $('#rs'); if (rs) rs.onclick = () => { if (confirm('Đặt lại điểm và chơi lại?')) hostCmd('reset'); };
+  if (isHost) return;
+  const card = $('#card'); if (card) card.onclick = async () => { const on = !card.classList.contains('on'); card.classList.toggle('on', on); $('#cs').textContent = on ? 'Đã BẬT thẻ ★ — chúc may mắn!' : ''; const r = await api('card', { pin: sess.pin, token: sess.token, on }); if (!r.ok) { card.classList.remove('on'); $('#cs').textContent = r.error || ''; } };
+  if (S.phase === 'question') bindQuestion();
+}
+function bindQuestion() {
+  const qt = $('#qt'); if (!qt) return;
+  ['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart'].forEach(ev => app.addEventListener(ev, e => e.preventDefault()));
+  app.querySelectorAll('input,textarea').forEach(el => ['paste', 'drop'].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); $('#wn').textContent = '🚫 Không được dán đáp án — hãy tự gõ.'; })));
+  if (S.me.answered) return;
+  if (S.qType === 'mc') app.querySelectorAll('.opt').forEach(b => b.onclick = () => send(+b.dataset.i));
+  else if (S.qType === 'order') {
+    const seq = [], btns = [...app.querySelectorAll('#ol .opt')], sub = $('#sub');
+    const paint = () => { btns.forEach((b, i) => { const k = seq.indexOf(i); b.classList.toggle('sel', k >= 0); b.querySelector('.num').textContent = k >= 0 ? k + 1 : ''; }); sub.disabled = seq.length !== btns.length; };
+    btns.forEach((b, i) => b.onclick = () => { const k = seq.indexOf(i); if (k >= 0) seq.splice(k, 1); else seq.push(i); paint(); });
+    sub.onclick = () => send(seq.slice()); window.__partial = () => seq.length === btns.length ? seq.slice() : null;
+  } else if (S.qType === 'fill') {
+    const get = () => [...app.querySelectorAll('.fi')].map(i => i.value);
+    $('#sub').onclick = () => send(get()); window.__partial = get;
+    app.querySelectorAll('.fi').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') send(get()); }));
+  } else { $('#sub').onclick = () => send($('#ta').value); window.__partial = () => $('#ta').value; }
+}
+async function send(ans) {
+  if (submitted) return; submitted = true; window.__partial = null;
+  $('#inp').innerHTML = '<p class="big center">⏳ Đang gửi…</p>';
+  const r = await api('answer', { pin: sess.pin, token: sess.token, ans });
+  $('#inp').innerHTML = r.ok ? '<p class="big center">✔ Đã gửi đáp án — chờ các bạn…</p>' : `<p class="big center neg">${esc(r.error || 'Không gửi được')}</p>`;
+}
+
+/* ---------- cập nhật định kỳ ---------- */
+function partial() {
+  const hs = $('#hs'); if (hs) hs.innerHTML = isHost ? '👥 ' + S.n : '万元 <b>' + S.me.score + '</b> · #' + S.me.rank;
+  const lc = $('#lc'); if (lc) lc.textContent = '👥 ' + S.n + ' người chơi trong phòng';
+  if (isHost) {
+    const cnt = $('#cnt'); if (cnt) cnt.textContent = '👥 ' + S.n + ' người chơi';
+    const an = $('#ans'); if (an) an.textContent = '✍ ' + S.answered + '/' + S.n + ' đã trả lời';
+    const bn = $('#betn'); if (bn) bn.textContent = 'Số người bật thẻ: ' + (S.players ? S.players.filter(p => p.card).length : 0) + '/' + S.n;
+    const pl = $('#plist'); if (pl) pl.innerHTML = S.players.map(p => `<span class="pill ${S.phase === 'question' && p.answered ? 'done' : ''}" style="${p.on ? '' : 'opacity:.5'}">${esc(p.emoji)} ${esc(p.name)}${p.blur ? ' <span class="warn">⚠' + p.blur + '</span>' : ''}${S.phase === 'lobby' ? ` <button data-k="${esc(p.id)}" title="Mời ra">✕</button>` : ''}</span>`).join('');
+    app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => hostCmd('kick', { id: b.dataset.k }));
+  } else if (S.phase === 'bet') { const c = $('#card'); if (c) c.classList.toggle('on', !!S.me.cardNow); }
+}
+function onTick() {
+  if (!S) return; const ms = remaining(), tb = $('#tb'), tn = $('#tn');
+  if (tb && S.deadline) { const tot = S.phase === 'bet' ? 6000 : S.time * 1000; tb.style.width = Math.min(100, ms / tot * 100) + '%'; }
+  if (tn) tn.textContent = Math.ceil(ms / 1000) + 's';
+  if (!isHost && S.phase === 'question' && ms <= 250 && !submitted && window.__partial) { const v = window.__partial(); if (v != null && !(Array.isArray(v) && !v.length)) send(v); }
+}
+function confetti() { for (let i = 0; i < 40; i++) { const e = document.createElement('div'); e.className = 'fall'; e.textContent = ['🎉', '🏆', '🪙', '🧧', '✨'][i % 5]; e.style.left = Math.random() * 100 + 'vw'; e.style.animationDuration = 3 + Math.random() * 4 + 's'; e.style.animationDelay = Math.random() * 2 + 's'; document.body.appendChild(e); setTimeout(() => e.remove(), 9000); } }
+
+/* ---------- chống rời tab ---------- */
+function leftTab() { if (!isHost && sess && S && S.phase === 'question' && !submitted) { api('blur', { pin: sess.pin, token: sess.token }); const w = $('#wn'); if (w) w.textContent = '⚠ Bạn vừa rời màn hình thi — mất điểm thưởng tốc độ câu này. Quản trò sẽ thấy cảnh báo.'; } }
+document.addEventListener('visibilitychange', () => { if (document.hidden) leftTab(); });
+window.addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) leftTab(); }, 150));
+
+if (sess) { connect(); } else home();
+</script>
+</body>
+</html>
