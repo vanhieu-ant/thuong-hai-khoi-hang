@@ -112,13 +112,16 @@ function correctText(q) {
   if (q.type === 'fill') return q.blanks.map((b, i) => (q.blanks.length > 1 ? '①②③'[i] + ' ' : '') + b[0]).join('   ');
   return q.display || q.accept[0];
 }
-function board(r) {
-  const rk = ranked(r);
+function compRank(r) {
   const comp = new Map();
-  for (const p of rk) { const c = comp.get(p.company) || { name: p.company, sum: 0, n: 0 }; c.sum += p.score; c.n++; comp.set(p.company, c); }
+  for (const p of ranked(r)) { const c = comp.get(p.company) || { name: p.company, sum: 0, n: 0, members: [] }; c.sum += p.score; c.n++; c.members.push({ name: p.name, emoji: p.emoji, score: p.score }); comp.set(p.company, c); }
+  return [...comp.values()].map(c => ({ name: c.name, avg: Math.round(c.sum / c.n * 10) / 10, sum: c.sum, n: c.n, members: c.members.slice(0, 8) })).sort((a, b) => b.avg - a.avg || b.sum - a.sum);
+}
+function board(r) {
+  const rk = ranked(r), comps = compRank(r);
   return {
     top: rk.slice(0, 10).map((p, i) => ({ rank: i + 1, name: p.name, company: p.company, emoji: p.emoji, score: p.score, licence: p.licence })),
-    companies: [...comp.values()].map(c => ({ name: c.name, avg: Math.round(c.sum / c.n * 10) / 10, n: c.n })).sort((a, b) => b.avg - a.avg).slice(0, 8)
+    companies: comps.slice(0, 8)
   };
 }
 function view(r, who) { // who = {role:'host'} | {role:'player', p}
@@ -155,7 +158,7 @@ function view(r, who) { // who = {role:'host'} | {role:'player', p}
     base.me = { name: p.name, company: p.company, emoji: p.emoji, score: p.score, rank: rk, cardUsed: p.cardUsed, cardNow: p.cardNow, streak: p.streak, licence: !!p.licence,
       answered: !!p.ans[r.qi] };
     if (r.phase === 'reveal') base.me.res = p.res;
-    if (r.phase === 'final') base.me.correct = p.correct;
+    if (r.phase === 'final') { base.me.correct = p.correct; base.me.compRank = compRank(r).findIndex(c => c.name === p.company) + 1; base.me.compTotal = compRank(r).length; }
   }
   return base;
 }
